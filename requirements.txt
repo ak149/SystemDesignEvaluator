@@ -1,0 +1,7 @@
+google-genai
+streamlit
+pyyaml
+python-dotenv
+requests
+Pillow
+websocket-client
