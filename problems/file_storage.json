@@ -1,0 +1,44 @@
+{
+  "id": "file_storage",
+  "title": "Cloud File Storage (e.g. Dropbox / Google Drive)",
+  "difficulty": "hard",
+  "description": "Design a cloud file storage and sync service where users can upload, download, and sync files across multiple devices. The system handles large files, concurrent edits, and efficient sync.",
+  "functional_requirements": [
+    "Upload and download files of any size (up to 10 GB)",
+    "Automatic sync across multiple devices",
+    "File versioning — view and restore previous versions",
+    "Shared folders with permissions (view, edit, admin)",
+    "Conflict resolution for concurrent edits",
+    "Efficient delta sync — only transfer changed blocks"
+  ],
+  "non_functional_requirements": [
+    "High durability — 99.999999999% (11 nines)",
+    "Upload/download speed limited only by user's bandwidth",
+    "Low sync latency — changes visible on other devices within 10s",
+    "Scale: 500M users, 1B files, 100 PB total storage"
+  ],
+  "scale_numbers": {
+    "total_users": "500M",
+    "total_files": "1B",
+    "total_storage": "100 PB",
+    "daily_uploads": "100M files",
+    "avg_file_size": "1 MB",
+    "max_file_size": "10 GB"
+  },
+  "key_topics": ["chunking", "deduplication", "block-level sync", "object storage", "metadata service", "conflict resolution", "CDC"],
+  "follow_up_questions": [
+    "How does block-level deduplication work?",
+    "Walk me through what happens when a user edits a 1 GB file — how much data transfers?",
+    "How do you handle two users editing the same file simultaneously?",
+    "How do you detect that a file has changed on a client device?",
+    "What's your strategy for chunking large files?",
+    "How do you ensure 11 nines of durability?",
+    "How would you implement the sync protocol between client and server?"
+  ],
+  "hints": [
+    "Break files into fixed-size blocks (e.g. 4 MB) for efficient sync",
+    "Content-addressable storage enables deduplication",
+    "Think about a notification/long-polling system for sync triggers",
+    "Metadata (file tree, permissions) and file data have very different access patterns"
+  ]
+}

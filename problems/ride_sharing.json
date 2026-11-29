@@ -1,0 +1,43 @@
+{
+  "id": "ride_sharing",
+  "title": "Ride-Sharing Dispatch (e.g. Uber / Lyft)",
+  "difficulty": "hard",
+  "description": "Design a ride-sharing system that matches riders with nearby drivers in real-time. The system handles location tracking, ride matching, pricing, and trip management.",
+  "functional_requirements": [
+    "Riders request a ride with pickup and dropoff locations",
+    "System matches rider with the nearest available driver",
+    "Real-time driver location tracking and ETA updates",
+    "Dynamic pricing based on supply/demand",
+    "Trip lifecycle: request → match → pickup → in-progress → complete",
+    "Payment processing and ride history"
+  ],
+  "non_functional_requirements": [
+    "Match rider to driver within 5 seconds",
+    "Location updates every 3-5 seconds per active driver",
+    "High availability — matching service can never go down",
+    "Scale: 1M concurrent rides, 10M active drivers"
+  ],
+  "scale_numbers": {
+    "concurrent_rides": "1M",
+    "active_drivers": "10M",
+    "location_updates_per_second": "~3M",
+    "match_latency": "< 5 seconds",
+    "cities": "500+"
+  },
+  "key_topics": ["geospatial indexing", "quadtree/geohash", "real-time location", "supply-demand matching", "dynamic pricing", "websockets"],
+  "follow_up_questions": [
+    "How do you efficiently find the nearest K drivers to a rider?",
+    "Compare quadtree vs geohash for location indexing",
+    "How do you handle the case where the nearest driver declines?",
+    "How does dynamic/surge pricing work architecturally?",
+    "How do you handle 3M location updates per second?",
+    "What happens if the matching service goes down mid-ride?",
+    "How do you handle cross-city trips (e.g. rider in city A, driver in city B)?"
+  ],
+  "hints": [
+    "Geohash or S2 cells work well for proximity queries",
+    "Think about separating the hot path (matching) from cold path (billing)",
+    "Location data is write-heavy and ephemeral — different storage than ride history",
+    "Consider a dispatch ring approach for matching"
+  ]
+}

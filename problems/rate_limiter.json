@@ -1,0 +1,41 @@
+{
+  "id": "rate_limiter",
+  "title": "Distributed Rate Limiter",
+  "difficulty": "medium",
+  "description": "Design a rate limiting service that can be used by multiple API services to throttle requests per user/IP/API key. It should work in a distributed environment with multiple servers.",
+  "functional_requirements": [
+    "Limit requests per user/IP/API key within a time window",
+    "Support multiple rate limiting rules (e.g. 100 req/min, 1000 req/hour)",
+    "Return appropriate headers (X-RateLimit-Remaining, Retry-After)",
+    "Support both hard limits and soft limits (throttling vs blocking)",
+    "Dashboard for configuring rules per API endpoint"
+  ],
+  "non_functional_requirements": [
+    "Ultra-low latency — must not add > 5ms to request path",
+    "Highly available — if rate limiter is down, fail open (allow traffic)",
+    "Accurate counting in distributed environment",
+    "Scale: 10M+ requests per second across all services"
+  ],
+  "scale_numbers": {
+    "requests_per_second": "10M+",
+    "latency_budget": "< 5ms",
+    "unique_keys": "~100M active users/IPs",
+    "rules_per_key": "3-5 rules"
+  },
+  "key_topics": ["token bucket", "sliding window", "fixed window", "Redis", "race conditions", "distributed counting", "fail-open vs fail-closed"],
+  "follow_up_questions": [
+    "Compare token bucket vs sliding window — when would you use each?",
+    "How do you handle race conditions in distributed counting?",
+    "What happens if your Redis cluster goes down?",
+    "How do you handle rate limiting across multiple data centers?",
+    "How would you implement sliding window log vs sliding window counter?",
+    "What's the memory footprint per user? Can you optimize it?",
+    "How do you prevent a thundering herd when limits reset?"
+  ],
+  "hints": [
+    "Redis is commonly used for its atomic operations and TTL support",
+    "Think about the trade-off between accuracy and performance",
+    "Consider what happens during network partitions",
+    "Sliding window counter is a good middle ground between fixed window and sliding log"
+  ]
+}

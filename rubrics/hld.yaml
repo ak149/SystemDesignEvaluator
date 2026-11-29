@@ -1,0 +1,80 @@
+dimensions:
+  - name: "Functional Requirements Coverage"
+    key: functional_requirements
+    description: "Are the core use cases addressed in the design?"
+    scoring:
+      1: "No functional requirements mentioned or addressed"
+      2: "Only 1-2 basic use cases shown, major flows missing"
+      3: "Core happy-path flows present but edge cases and secondary features missing"
+      4: "Most functional requirements covered with clear component ownership"
+      5: "All core and secondary use cases addressed with clear ownership and flow"
+
+  - name: "Non-Functional Requirements"
+    key: non_functional_requirements
+    description: "Scalability and availability targets stated and designed for?"
+    scoring:
+      1: "No mention of scale, latency, availability, or consistency targets"
+      2: "Vague references to 'high availability' without concrete numbers"
+      3: "Some targets stated (e.g. 99.9% uptime) but design doesn't clearly support them"
+      4: "Clear targets with architectural choices that support them (e.g. replication for availability)"
+      5: "Comprehensive NFRs with capacity planning and architectural justification for each"
+
+  - name: "Component Justification"
+    key: component_justification
+    description: "Is each component present for a clear reason?"
+    scoring:
+      1: "Random components thrown together with no explanation"
+      2: "Some components make sense but several are unjustified or redundant"
+      3: "Most components have a purpose but some are cargo-culted (e.g. Kafka without need)"
+      4: "Each component has a clear role; alternatives were considered"
+      5: "Every component justified with trade-off analysis vs alternatives"
+
+  - name: "Data Flow Correctness"
+    key: data_flow_correctness
+    description: "Does data move logically between components?"
+    scoring:
+      1: "No arrows or data flow shown between components"
+      2: "Some arrows present but flows are incomplete or contradictory"
+      3: "Main happy-path flows are correct but error/edge-case flows missing"
+      4: "All major flows shown correctly with protocol labels (HTTP, gRPC, async)"
+      5: "Complete data flow with protocols, payload hints, sync/async distinction, and error paths"
+
+  - name: "Single Points of Failure"
+    key: single_points_of_failure
+    description: "Identified and mitigated?"
+    scoring:
+      1: "Design has obvious SPOFs with no acknowledgment"
+      2: "SPOFs exist and are partially acknowledged but not mitigated"
+      3: "Main SPOFs identified; some have mitigation (e.g. DB replica) but others don't"
+      4: "All critical SPOFs identified with mitigation strategies"
+      5: "Comprehensive SPOF analysis with failover mechanisms and graceful degradation"
+
+  - name: "CAP Theorem Trade-off"
+    key: cap_tradeoff
+    description: "Is the consistency/availability choice explicit?"
+    scoring:
+      1: "No mention of consistency vs availability trade-offs"
+      2: "Mentions 'eventual consistency' without explaining where or why"
+      3: "Trade-off stated for the main data store but not for caches, queues, etc."
+      4: "Clear CP or AP choice per data store with justification"
+      5: "Explicit CAP analysis per component with impact on user experience explained"
+
+  - name: "Bottleneck Identification"
+    key: bottleneck_identification
+    description: "Where will the system struggle under load?"
+    scoring:
+      1: "No bottlenecks discussed"
+      2: "Generic 'database might be slow' without specifics"
+      3: "1-2 bottlenecks identified with basic mitigation (e.g. add cache)"
+      4: "Multiple bottlenecks identified with specific mitigation strategies"
+      5: "Thorough bottleneck analysis with load projections and scaling strategy per component"
+
+  - name: "Back-of-Envelope Estimates"
+    key: back_of_envelope
+    description: "Are capacity numbers present?"
+    scoring:
+      1: "No numbers anywhere in the design"
+      2: "A few numbers mentioned but not derived (e.g. '1M users' with no math)"
+      3: "Basic estimates present (QPS, storage) but incomplete or hand-wavy"
+      4: "Solid estimates for traffic, storage, bandwidth with clear derivation"
+      5: "Comprehensive capacity planning: QPS, storage growth, bandwidth, memory for caches, with time horizons"

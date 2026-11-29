@@ -1,0 +1,44 @@
+{
+  "id": "distributed_cache",
+  "title": "Distributed Cache (e.g. Memcached / Redis)",
+  "difficulty": "hard",
+  "description": "Design a distributed caching system that provides low-latency access to frequently requested data across multiple nodes. It should handle cache eviction, replication, and node failures gracefully.",
+  "functional_requirements": [
+    "Key-value store with GET, PUT, DELETE operations",
+    "TTL-based expiration per key",
+    "Support for multiple eviction policies (LRU, LFU, FIFO)",
+    "Cache-aside, write-through, and write-behind patterns",
+    "Bulk operations (multi-get, multi-set)",
+    "Namespaces/prefixes for multi-tenant isolation"
+  ],
+  "non_functional_requirements": [
+    "Sub-millisecond read latency (p99 < 1ms)",
+    "Horizontally scalable — add nodes without downtime",
+    "High availability — survive node failures",
+    "Consistency model: eventual consistency is acceptable",
+    "Scale: 1M+ requests per second"
+  ],
+  "scale_numbers": {
+    "requests_per_second": "1M+",
+    "p99_latency": "< 1ms",
+    "data_size": "~1 TB across cluster",
+    "node_count": "50-100 nodes",
+    "replication_factor": "2-3"
+  },
+  "key_topics": ["consistent hashing", "virtual nodes", "replication", "cache eviction", "cache stampede", "hot keys", "data partitioning"],
+  "follow_up_questions": [
+    "How does consistent hashing work? Why not simple modulo?",
+    "What happens when a node goes down — how do you redistribute?",
+    "How do you handle hot keys that get disproportionate traffic?",
+    "Compare cache-aside vs write-through — trade-offs?",
+    "How do you prevent cache stampede/thundering herd?",
+    "How do you handle cache invalidation across nodes?",
+    "What's your strategy for cache warming after a cold start?"
+  ],
+  "hints": [
+    "Consistent hashing with virtual nodes gives better distribution",
+    "Think about what happens to in-flight requests during node failure",
+    "Cache stampede protection: locking, probabilistic early expiration",
+    "Consider the trade-off between replication lag and write throughput"
+  ]
+}

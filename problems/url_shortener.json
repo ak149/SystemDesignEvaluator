@@ -1,0 +1,42 @@
+{
+  "id": "url_shortener",
+  "title": "URL Shortener (e.g. bit.ly / TinyURL)",
+  "difficulty": "medium",
+  "description": "Design a URL shortening service that takes long URLs and creates short, unique aliases. When users access the short URL, they are redirected to the original URL.",
+  "functional_requirements": [
+    "Given a long URL, generate a short unique alias",
+    "When users access the short URL, redirect to the original",
+    "Users can optionally pick a custom short link",
+    "Links expire after a configurable time (default: no expiry)",
+    "Analytics: track click count, referrer, geo per link"
+  ],
+  "non_functional_requirements": [
+    "High availability — redirects must never fail",
+    "Low latency — redirect in < 100ms",
+    "Shortened links should not be guessable/predictable",
+    "Scale: 500M new URLs/month, 100:1 read/write ratio"
+  ],
+  "scale_numbers": {
+    "new_urls_per_month": "500M",
+    "read_write_ratio": "100:1",
+    "redirects_per_second": "~19K writes/s, ~1.9M reads/s",
+    "storage_per_url": "~500 bytes",
+    "storage_5_years": "~15 TB"
+  },
+  "key_topics": ["hashing", "base62 encoding", "caching", "database sharding", "read-heavy system", "301 vs 302 redirects"],
+  "follow_up_questions": [
+    "How do you handle hash collisions?",
+    "What happens if the same long URL is submitted twice?",
+    "How would you shard the database?",
+    "What caching strategy would you use and why?",
+    "How do you handle link expiration at scale?",
+    "What happens at 10x traffic — what breaks first?",
+    "How would you ensure short URLs aren't predictable?"
+  ],
+  "hints": [
+    "Think about read vs write ratio — this is extremely read-heavy",
+    "Consider using base62 encoding for the short key",
+    "A cache in front of the DB can handle most reads",
+    "Shard on the short key since redirects are the hot path"
+  ]
+}

@@ -1,0 +1,60 @@
+dimensions:
+  - name: "SOLID Principles"
+    key: solid_principles
+    description: "Single Responsibility, Open/Closed, Liskov, Interface Segregation, Dependency Inversion"
+    scoring:
+      1: "Classes are monolithic blobs with mixed responsibilities"
+      2: "Some separation exists but most classes violate SRP; no use of abstractions"
+      3: "SRP mostly followed; some interfaces present but OCP/LSP/ISP not evident"
+      4: "Good adherence to SRP and OCP; interfaces used for DI; minor violations"
+      5: "All five SOLID principles clearly applied with clean abstractions and dependency injection"
+
+  - name: "Class Cohesion and Coupling"
+    key: cohesion_coupling
+    description: "Are responsibilities well-separated between classes?"
+    scoring:
+      1: "God classes that do everything; tight coupling everywhere"
+      2: "Some separation but classes still reach into each other's internals"
+      3: "Reasonable cohesion within classes; coupling exists through concrete dependencies"
+      4: "High cohesion, loose coupling; dependencies flow through interfaces"
+      5: "Textbook separation of concerns; each class has one clear job; all coupling is through abstractions"
+
+  - name: "API Contract Completeness"
+    key: api_contracts
+    description: "Request/response shapes, error codes, pagination defined?"
+    scoring:
+      1: "No API contracts shown — just boxes labeled 'API'"
+      2: "Endpoint names listed but no request/response shapes"
+      3: "Main endpoints have request/response shapes but missing error codes or pagination"
+      4: "Complete contracts for core endpoints including status codes and pagination"
+      5: "Full REST/gRPC contracts with request/response schemas, error codes, pagination, rate limiting headers, and versioning"
+
+  - name: "Database Schema Correctness"
+    key: database_schema
+    description: "Normalization, indexing strategy, foreign keys?"
+    scoring:
+      1: "No schema shown or just table names with no columns"
+      2: "Tables with columns but no types, no keys, no relationships"
+      3: "Basic schema with primary keys and foreign keys but no indexing strategy"
+      4: "Well-normalized schema with indexes on query patterns; foreign keys enforced"
+      5: "Production-grade schema: normalization justified, composite indexes for query patterns, partitioning strategy, migration path"
+
+  - name: "Error Handling Paths"
+    key: error_handling
+    description: "Are failure cases modelled in the design?"
+    scoring:
+      1: "No error handling shown — only happy path"
+      2: "Generic 'catch Exception' mentioned but no specific error flows"
+      3: "Some error cases handled (e.g. 404, validation) but no retry/circuit-breaker logic"
+      4: "Major error paths modelled with appropriate patterns (retry, fallback, dead-letter)"
+      5: "Comprehensive error taxonomy with recovery strategies, circuit breakers, DLQ, and monitoring hooks"
+
+  - name: "Design Patterns"
+    key: design_patterns
+    description: "Are appropriate patterns applied (factory, strategy, observer, etc.)?"
+    scoring:
+      1: "No design patterns evident — procedural code structure"
+      2: "One pattern used but incorrectly or unnecessarily"
+      3: "1-2 patterns correctly applied but opportunities for more are missed"
+      4: "Appropriate patterns used (e.g. Strategy for algorithms, Observer for events, Factory for creation)"
+      5: "Patterns applied judiciously with clear justification; no over-engineering; pattern choices enhance extensibility"

@@ -1,0 +1,43 @@
+{
+  "id": "notification_system",
+  "title": "Notification System (Push, Email, SMS)",
+  "difficulty": "medium-hard",
+  "description": "Design a scalable notification system that supports multiple channels (push notifications, email, SMS, in-app). It should handle millions of notifications per day with reliable delivery and user preferences.",
+  "functional_requirements": [
+    "Send notifications via push, email, SMS, and in-app channels",
+    "User preference management — opt-in/out per channel and category",
+    "Template-based notifications with variable substitution",
+    "Delivery tracking — sent, delivered, read, failed status",
+    "Rate limiting per user to prevent notification fatigue",
+    "Priority levels — critical (immediate) vs normal (batched)"
+  ],
+  "non_functional_requirements": [
+    "High throughput — 10M+ notifications per day",
+    "Reliable delivery — at-least-once semantics with deduplication",
+    "Low latency for critical notifications (< 1s)",
+    "Extensible — easy to add new notification channels"
+  ],
+  "scale_numbers": {
+    "notifications_per_day": "10M+",
+    "users": "50M",
+    "channels": "4 (push, email, SMS, in-app)",
+    "critical_latency": "< 1 second",
+    "email_throughput": "~1M/hour"
+  },
+  "key_topics": ["message queues", "pub/sub", "dead letter queue", "retry with backoff", "template engine", "third-party integration", "fan-out"],
+  "follow_up_questions": [
+    "How do you ensure a user doesn't receive duplicate notifications?",
+    "How do you handle a third-party SMS provider being down?",
+    "Walk me through the lifecycle of a single notification from trigger to delivery",
+    "How would you implement notification batching/digests?",
+    "What happens when you need to send 1M push notifications for a breaking news event?",
+    "How do you track delivery status across different channels?",
+    "How would you handle user timezone-aware scheduling?"
+  ],
+  "hints": [
+    "Message queues help decouple notification creation from delivery",
+    "Think about fan-out: one event might trigger notifications across multiple channels",
+    "Third-party providers (Twilio, SendGrid, FCM) each have their own failure modes",
+    "Consider a priority queue for critical vs normal notifications"
+  ]
+}

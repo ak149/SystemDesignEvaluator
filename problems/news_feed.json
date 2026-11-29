@@ -1,0 +1,44 @@
+{
+  "id": "news_feed",
+  "title": "News Feed System (e.g. Twitter / Instagram)",
+  "difficulty": "hard",
+  "description": "Design a social media news feed system where users see posts from people they follow, ranked by relevance and recency. The system must handle millions of users with varying follow counts.",
+  "functional_requirements": [
+    "Users can create posts (text, images, videos)",
+    "Users see a feed of posts from accounts they follow",
+    "Feed is ranked by a combination of recency and relevance",
+    "Support likes, comments, shares on posts",
+    "Real-time feed updates (new posts appear without refresh)",
+    "Support for both timeline (chronological) and algorithmic feed"
+  ],
+  "non_functional_requirements": [
+    "Feed generation latency < 200ms",
+    "Handle celebrities with 10M+ followers (fan-out problem)",
+    "Eventually consistent — new posts appear within seconds",
+    "Scale: 500M users, 10M DAU, 1B feed requests/day"
+  ],
+  "scale_numbers": {
+    "total_users": "500M",
+    "dau": "10M",
+    "feed_requests_per_day": "1B",
+    "avg_follows_per_user": 200,
+    "celebrity_followers": "10M+",
+    "posts_per_day": "50M"
+  },
+  "key_topics": ["fan-out on write vs fan-out on read", "feed ranking", "celebrity problem", "pre-computation", "pub/sub", "social graph"],
+  "follow_up_questions": [
+    "Explain fan-out on write vs fan-out on read — which do you choose and why?",
+    "How do you handle celebrities with millions of followers?",
+    "How would you rank posts in the feed?",
+    "How do you handle a user who follows 10K accounts?",
+    "What happens when a celebrity posts — walk through the data flow",
+    "How do you handle feed pagination and 'seen' tracking?",
+    "How would you add support for trending/explore feed?"
+  ],
+  "hints": [
+    "Hybrid approach: push for normal users, pull for celebrities",
+    "Pre-compute feeds into a per-user feed cache",
+    "Think about the social graph storage and traversal",
+    "Feed ranking can be a separate ML-based service"
+  ]
+}
